@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-box">
+
+        <h1>Welcome Back!</h1>
+        <p>Employee Management System</p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter password" required>
+
+            <label>Login As</label>
+            <select id="role">
+                <option value="employee">Employee</option>
+                <option value="admin">Admin / HR</option>
+            </select>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

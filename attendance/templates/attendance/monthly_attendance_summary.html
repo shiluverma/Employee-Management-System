@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Attendance Report</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0B192B;
+            color: #EAF4FF;
+            padding: 30px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: #142B45;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #31516B;
+            box-shadow: 0 4px 20px #0005;
+        }
+
+        h1 {
+            text-align: center;
+            color: #20C5D8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 14px;
+            border: 1px solid #31516B;
+            text-align: center;
+        }
+
+        th {
+            background: #123B55;
+            color: #20C5D8;
+        }
+
+        td {
+            background: #142B45;
+            color: #EAF4FF;
+        }
+
+        tr:nth-child(even) td {
+            background: #1B3550;
+        }
+
+        .report-btn {
+            display: inline-block;
+            margin: 20px 10px 0 0;
+            padding: 11px 18px;
+            background: #20C5D8;
+            color: #0B192B;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .report-btn:hover {
+            background: #12AFC4;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Monthly Attendance Report</h1>
+
+    <table>
+        <tr>
+            <th>Employee Name</th>
+            <th>Present Days</th>
+            <th>Absent Days</th>
+            <th>Total Working Hours</th>
+        </tr>
+
+        {% for item in summary_data %}
+        <tr>
+            <td>{{ item.employee.name }}</td>
+            <td>{{ item.present_days }}</td>
+            <td>{{ item.absent_days }}</td>
+            <td>{{ item.total_hours }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No Attendance Records Found</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'export_attendance_excel' %}" class="report-btn">
+        Download Excel Report
+    </a>
+
+    <a href="{% url 'export_attendance_pdf' %}" class="report-btn">
+        Download PDF Report
+    </a>
+
+    <a href="{% url 'dashboard' %}" class="report-btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

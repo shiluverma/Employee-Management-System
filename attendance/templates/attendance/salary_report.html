@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Salary Report</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0B192B;
+            color: #EAF4FF;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: #142B45;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #31516B;
+            box-shadow: 0 4px 20px #0006;
+        }
+
+        h1 {
+            color: #20C5D8;
+            text-align: center;
+        }
+
+        h2 {
+            color: #20C5D8;
+            margin: 25px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #123B55;
+            color: #20C5D8;
+            padding: 15px;
+            border: 1px solid #31516B;
+        }
+
+        td {
+            background: #142B45;
+            color: white;
+            padding: 14px;
+            text-align: center;
+            border: 1px solid #31516B;
+        }
+
+        tr:nth-child(even) td {
+            background: #1B3550;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #20C5D8;
+            color: #0B192B;
+            padding: 11px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #12AFC4;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Employee Salary Report</h1>
+
+    <a href="/dashboard/" class="back-btn">
+        Back to Dashboard
+    </a>
+
+    <h2>Total Monthly Salary: ₹{{ total_salary }}</h2>
+
+    <table>
+        <tr>
+            <th>Employee Name</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Monthly Salary</th>
+        </tr>
+
+        {% for employee in employees %}
+        <tr>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.department }}</td>
+            <td>{{ employee.designation }}</td>
+            <td>₹{{ employee.salary }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No Employees Found</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

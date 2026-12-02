@@ -1,0 +1,444 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management Dashboard</title>
+    <link rel="stylesheet" href="{% static 'attendance/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+    <div class="developer-card">
+    <div class="developer-logo">EMS</div>
+
+    <div class="developer-label">PROJECT DEVELOPED BY</div>
+
+    <h3>DEEPT YADAV</h3>
+
+    <span class="developer-course">MCA PROJECT</span>
+
+    <div class="developer-line"></div>
+
+    <p>Employee Management System</p>
+</div>
+
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="#employees">Employees</a>
+        <a href="#attendance">Attendance</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+    <div class="topbar-title">
+        <h2>Dashboard</h2>
+        <p>Employee Management System</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="admin-avatar">A</div>
+
+        <div class="admin-info">
+            <strong>Welcome, Admin!</strong>
+            <small>Administrator</small>
+        </div>
+
+        <a href="{% url 'logout' %}" class="logout-btn">
+            Logout
+        </a>
+    </div>
+</header>
+
+        <!-- Welcome Section -->
+
+<section class="welcome">
+    <h1>Employee Management System</h1>
+
+    <div style="display:flex; flex-wrap:wrap; gap:12px; margin:20px 0;">
+
+        <a href="{% url 'monthly_report' %}">
+            <button type="button">Monthly Attendance Report</button>
+        </a>
+
+        <a href="{% url 'monthly_working_report' %}">
+            <button type="button">Monthly Working Hours Report</button>
+        </a>
+
+        <a href="{% url 'monthly_attendance_summary' %}">
+            <button type="button">Monthly Attendance Summary</button>
+        </a>
+
+        <a href="{% url 'salary_report' %}">
+            <button type="button">Employee Salary Report</button>
+        </a>
+
+        <a href="{% url 'export_employees' %}">
+            <button type="button">Download Employee Excel</button>
+        </a>
+
+        <a href="{% url 'employee_performance_report' %}">
+            <button type="button">Employee Performance Report</button>
+        </a>
+
+    </div>
+
+    <p>Manage your employees easily.</p>
+</section>
+
+
+        <!-- Dashboard Cards -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Employees</h3>
+                <h1>{{ employees|length }}</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Attendance Records</h3>
+                <h1>{{ attendances|length }}</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Present Employees</h3>
+                <h1>{{ present_count }}</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Absent Employees</h3>
+                <h1>{{ absent_count }}</h1>
+            </div>
+
+        </section>
+
+
+
+<div class="stat-card attendance-pro-card">
+
+    <div class="attendance-gauge">
+        <div class="gauge-inner">
+            <h2>{{ attendance_percentage }}%</h2>
+            <span>ATTENDANCE</span>
+        </div>
+    </div>
+
+    <div class="attendance-info">
+        <span class="attendance-tag">EMPLOYEE STATISTICS</span>
+
+        <h2>Attendance Overview</h2>
+
+        <p>Your overall attendance performance</p>
+
+        <div class="attendance-status">
+            <span class="status-dot"></span>
+            Overall Attendance
+        </div>
+
+        <div class="attendance-progress-track">
+            <div class="attendance-progress-value"
+                 style="width: {{ attendance_percentage }}%;">
+            </div>
+        </div>
+
+        <small>Attendance Progress</small>
+    </div>
+
+</div>
+
+        <!-- Employee List -->
+        <section id="employees" class="employee-section">
+
+            <div class="section-heading">
+                <h2>Employee List</h2>
+
+                <select id="departmentFilter" onchange="filterDepartment()">
+                    <option value="">All Departments</option>
+                    <option value="HR">HR</option>
+                    <option value="IT">IT</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Marketing">Marketing</option>
+                </select>
+
+                <div class="search-box">
+                    <input type="text"
+                           id="searchEmployee"
+                           placeholder="Search Employee by Name..."
+                           onkeyup="searchEmployee()">
+                </div>
+
+                <a class="add-btn" href="{% url 'add_employee' %}">
+                    + Add New Employee
+                </a>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Salary (₹)</th>
+                    <th>Action</th>
+                    <th>Attendance</th>
+                </tr>
+
+                {% for employee in employees %}
+                <tr>
+                    <td>{{ employee.name }}</td>
+                    <td>{{ employee.email }}</td>
+                    <td>{{ employee.department }}</td>
+                    <td>{{ employee.designation }}</td>
+                    <td>₹{{ employee.salary }}</td>
+
+                    <td>
+                        <a class="edit-btn"
+                           href="{% url 'employee_profile' employee.id %}">
+                            View Profile
+                        </a>
+
+                        <a class="edit-btn"
+                           href="{% url 'edit_employee' employee.id %}">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'delete_employee' employee.id %}"
+                              style="display:inline;">
+                            {% csrf_token %}
+
+                            <button class="delete-btn"
+                                    type="submit"
+                                    onclick="return confirm('Are you sure?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+
+                    <td>
+                        <form method="POST"
+                              action="{% url 'mark_attendance' employee.id %}">
+                            {% csrf_token %}
+
+                            <button type="submit" name="status" value="Present">
+                                Present
+                            </button>
+
+                            <button type="submit" name="status" value="Absent">
+                                Absent
+                            </button>
+                        </form>
+
+                        <form method="POST"
+                              action="{% url 'check_in' employee.id %}">
+                            {% csrf_token %}
+                            <button type="submit">Check In</button>
+                        </form>
+
+                        <form method="POST"
+                              action="{% url 'check_out' employee.id %}">
+                            {% csrf_token %}
+                            <button type="submit">Check Out</button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7">No employees found.</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+        </section>
+
+        <!-- Today's Attendance Chart -->
+        <section class="employee-section">
+            <h2>Today's Attendance Summary</h2>
+
+            <div style="width:100%; max-width:500px; margin:auto;">
+                <canvas id="attendanceChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Monthly Attendance Chart -->
+        <section class="employee-section">
+            <h2>Monthly Attendance Summary</h2>
+
+            <div style="width:100%; max-width:700px; margin:auto;">
+                <canvas id="monthlyChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Attendance Records -->
+        <section id="attendance" class="employee-section">
+
+            <h2>Attendance Records</h2>
+
+            <a href="{% url 'export_attendance' %}">
+                <button type="button">Download Attendance Excel</button>
+            </a>
+
+            <div class="search-box">
+                <label>Search Attendance by Date:</label>
+
+                <input type="date"
+                       id="attendanceDate"
+                       onchange="filterAttendance()">
+            </div>
+
+            <table>
+                <tr>
+                    <th>Employee</th>
+                    <th>Date</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for attendance in attendances %}
+                <tr>
+                    <td>{{ attendance.employee.name }}</td>
+                    <td>{{ attendance.date|date:"Y-m-d" }}</td>
+                    <td>{{ attendance.check_in|default:"Not Checked In" }}</td>
+                    <td>{{ attendance.check_out|default:"Not Checked Out" }}</td>
+                    <td>{{ attendance.status }}</td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5">No attendance records found.</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- Today's Chart Script -->
+<script>
+    new Chart(document.getElementById('attendanceChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Present', 'Absent'],
+            datasets: [{
+                label: "Today's Attendance",
+                data: [{{ present_count }}, {{ absent_count }}],
+               bac kgroundColor: ['#198754', '#dc3545']
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 }
+                }
+            }
+        }
+    });
+</script>
+
+<!-- Monthly Chart Script -->
+<script>
+    new Chart(document.getElementById('monthlyChart'), {
+        type: 'bar',
+        data: {
+            labels: {{ months|safe }},
+            datasets: [
+                {
+                    label: 'Present',
+                    data: {{ monthly_present|safe }},
+                    backgroundColor: ['#198754', '#dc3545']
+                },
+                {
+                    label: 'Absent',
+                    data: {{ monthly_absent|safe }},
+                    backgroundColor: '#dc3545'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 }
+                }
+            }
+        }
+    });
+</script>
+
+<!-- Employee Search -->
+<script>
+function searchEmployee() {
+    let input = document.getElementById("searchEmployee");
+    let filter = input.value.toLowerCase();
+
+    let table = document.querySelector("#employees table");
+    let rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+        let name = rows[i].getElementsByTagName("td")[0];
+
+        if (name) {
+            rows[i].style.display =
+                name.textContent.toLowerCase().includes(filter) ? "" : "none";
+        }
+    }
+}
+</script>
+
+<!-- Department Filter -->
+<script>
+function filterDepartment() {
+    let filter = document.getElementById("departmentFilter").value.toLowerCase();
+
+    let table = document.querySelector("#employees table");
+    let rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+        let department = rows[i].getElementsByTagName("td")[2];
+
+        if (department) {
+            rows[i].style.display =
+                department.textContent.toLowerCase().includes(filter) ? "" : "none";
+        }
+    }
+}
+</script>
+
+<!-- Attendance Date Filter -->
+<script>
+function filterAttendance() {
+    let selectedDate = document.getElementById("attendanceDate").value;
+
+    let table = document.querySelector("#attendance table");
+    let rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+        let dateCell = rows[i].getElementsByTagName("td")[1];
+
+        if (dateCell) {
+            rows[i].style.display =
+                (selectedDate === "" || dateCell.textContent.trim() === selectedDate)
+                ? "" : "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>

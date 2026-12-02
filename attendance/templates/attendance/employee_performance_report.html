@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Performance Report</title>
+
+    <style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #0B192B;
+        color: #EAF4FF;
+        padding: 30px;
+        margin: 0;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+        background: #142B45;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #31516B;
+        box-shadow: 0 4px 15px #0005;
+    }
+
+    h1 {
+        text-align: center;
+        color: #20C5D8;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 25px;
+    }
+
+    th, td {
+        padding: 14px;
+        border: 1px solid #31516B;
+        text-align: center;
+    }
+
+    th {
+        background: #123B55;
+        color: #20C5D8;
+    }
+
+    td {
+        background: #142B45;
+        color: #EAF4FF;
+    }
+
+    tr:nth-child(even) td {
+        background: #1B3550;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 18px;
+        background: #20C5D8;
+        color: #0B192B;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+    }
+
+    .back-btn:hover {
+        background: #12AFC4;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Employee Performance Report</h1>
+
+    <table>
+        <tr>
+            <th>Employee Name</th>
+            <th>Department</th>
+            <th>Present Days</th>
+            <th>Absent Days</th>
+            <th>Attendance Percentage</th>
+        </tr>
+
+        {% for employee in employees %}
+        <tr>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.department }}</td>
+            <td>{{ employee.present_days }}</td>
+            <td>{{ employee.absent_days }}</td>
+            <td>{{ employee.attendance_percentage }}%</td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="5">No employee records found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <a href="{% url 'dashboard' %}" class="back-btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

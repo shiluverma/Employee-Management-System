@@ -1,0 +1,77 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Profile</title>
+    <link rel="stylesheet" href="{% static 'attendance/style.css' %}">
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <h1>Employee Profile</h1>
+
+    <a class="back-btn" href="{% url 'dashboard' %}">
+        Back to Dashboard
+    </a>
+
+    <hr>
+
+    <h2>Employee Details</h2>
+
+    <div class="profile-details">
+        <p><b>Name:</b> {{ employee.name }}</p>
+        <p><b>Email:</b> {{ employee.email }}</p>
+        <p><b>Department:</b> {{ employee.department }}</p>
+        <p><b>Designation:</b> {{ employee.designation }}</p>
+        <p><b>Salary:</b> ₹{{ employee.salary }}</p>
+        <p><b>Joining Date:</b> {{ employee.date_joined }}</p>
+    </div>
+
+    <h2>Attendance Summary</h2>
+
+    <div class="profile-cards">
+
+        <div class="profile-card">
+            <h3>Present Days</h3>
+            <h2>{{ present_days }}</h2>
+        </div>
+
+        <div class="profile-card">
+            <h3>Absent Days</h3>
+            <h2>{{ absent_days }}</h2>
+        </div>
+
+    </div>
+
+    <h2>Attendance History</h2>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Status</th>
+        </tr>
+
+        {% for attendance in attendances %}
+        <tr>
+            <td>{{ attendance.date }}</td>
+            <td>{{ attendance.check_in|default:"Not Checked In" }}</td>
+            <td>{{ attendance.check_out|default:"Not Checked Out" }}</td>
+            <td>{{ attendance.status }}</td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="4">No Attendance Records Found</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

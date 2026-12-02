@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf0f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h1 {
+            color: #263b63;
+        }
+
+        .card {
+            background: #f3f6fc;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #263b63;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Employee Dashboard</h1>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% else %}
+        <div class="card">
+            <h2>Welcome, {{ employee.name }}</h2>
+            <p>Email: {{ employee.email }}</p>
+            <p>Department: {{ employee.department }}</p>
+            <p>Designation: {{ employee.designation }}</p>
+        </div>
+
+<div class="card">
+    <h2>My Work Time</h2>
+
+    <form method="POST" action="{% url 'employee_check_in' %}">
+        {% csrf_token %}
+        <button type="submit">Check In</button>
+    </form>
+
+    <br>
+
+    <form method="POST" action="{% url 'employee_check_out' %}">
+        {% csrf_token %}
+        <button type="submit">Check Out</button>
+    </form>
+</div>
+
+        <h2>My Attendance</h2>
+
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Working Hours</th>
+            </tr>
+
+            {% for item in attendances %}
+            <tr>
+                <td>{{ item.date }}</td>
+                <td>{{ item.status }}</td>
+                <td>{{ item.check_in|default:"-" }}</td>
+                <td>{{ item.check_out|default:"-" }}</td>
+                <td>
+                   {% if item.working_hours %}
+                   {{ item.working_hours }}
+                   {% else %}
+                       -
+                   {% endif %}
+            </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No attendance records found.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</div>
+
+</body>
+</html>

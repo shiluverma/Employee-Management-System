@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<style>
+body {
+    background: #0B192B;
+    color: #EAF4FF;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+h1, h2 {
+    color: #20C5D8;
+}
+
+a {
+    color: #20C5D8;
+    font-weight: bold;
+}
+
+button {
+    background: #20C5D8;
+    color: #0B192B;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #12AFC4;
+}
+
+input {
+    background: #142B45;
+    color: white;
+    border: 1px solid #20C5D8;
+    padding: 9px;
+    border-radius: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #142B45;
+    color: #EAF4FF;
+    margin-top: 20px;
+}
+
+th {
+    background: #123B55;
+    color: #20C5D8;
+    padding: 16px;
+    border: 1px solid #31516B;
+}
+
+td {
+    background: #142B45;
+    color: #EAF4FF;
+    padding: 14px;
+    border: 1px solid #31516B;
+}
+
+tr:nth-child(even) td {
+    background: #1B3550;
+}
+</style>
+
+<html>
+<head>
+    <title>Monthly Attendance Report</title>
+</head>
+<body>
+
+    <h1>Monthly Attendance Report</h1>
+<button onclick="window.print()">
+    Download PDF
+</button>
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+    <hr>
+
+    <form method="GET">
+        <label>Select Month:</label>
+        <input type="month" name="month" value="{{ selected_month }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Attendance Records</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Employee Name</th>
+            <th>Date</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Status</th>
+        </tr>
+
+        {% for attendance in attendances %}
+        <tr>
+            <td>{{ attendance.employee.name }}</td>
+            <td>{{ attendance.date }}</td>
+            <td>{{ attendance.check_in|default:"Not Checked In" }}</td>
+            <td>{{ attendance.check_out|default:"Not Checked Out" }}</td>
+            <td>{{ attendance.status }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No Attendance Records Found</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

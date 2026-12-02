@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Login | EMS</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #081525, #122b45, #09182c);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 38px;
+            background: linear-gradient(145deg, #172f4b, #102139);
+            border: 1px solid #31516f;
+            border-top: 4px solid #08c5df;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px #0006;
+            text-align: center;
+        }
+
+        .logo {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #08c5df, #087f9c);
+            border-radius: 20px;
+            color: white;
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 20px #08c5df44;
+        }
+
+        h2 {
+            color: #38d9ed;
+            font-size: 27px;
+            margin: 0 0 8px;
+        }
+
+        .subtitle {
+            color: #a9bdd3;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: #dce8f5;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #0d1b2e;
+            color: white;
+            border: 1px solid #405875;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input::placeholder {
+            color: #91a4bd;
+        }
+
+        input:focus {
+            border-color: #08c5df;
+            box-shadow: 0 0 0 3px #08c5df22;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: linear-gradient(90deg, #087f9c, #08c5df);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px #08c5df44;
+        }
+
+        .developer {
+            margin-top: 27px;
+            padding-top: 18px;
+            border-top: 1px solid #344d6b;
+        }
+
+        .developer p {
+            color: #91a4bd;
+            font-size: 11px;
+            margin: 0 0 6px;
+        }
+
+        .developer h3 {
+            color: #38d9ed;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .developer span {
+            display: block;
+            color: #91a4bd;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 450px) {
+            .login-box {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="logo">EMS</div>
+
+    <h2>Welcome Back!</h2>
+
+    <p class="subtitle">
+        Employee Management System
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text"
+                   name="username"
+                   placeholder="Enter your username"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   required>
+        </div>
+
+        <button type="submit">Login to EMS</button>
+
+    </form>
+
+    <div class="developer">
+        <p>DESIGNED & DEVELOPED BY</p>
+        <h3>Sheelu Verma</h3>
+        <span>BCA Project</span>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Employee</title>
+</head>
+<body>
+
+    <h1>Add New Employee</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="name"
+               placeholder="Employee Name" required>
+        <br><br>
+
+        <input type="email" name="email"
+               placeholder="Email" required>
+        <br><br>
+
+        <input type="text" name="department"
+               placeholder="Department" required>
+        <br><br>
+
+        <input type="text" name="designation"
+               placeholder="Designation" required>
+        <br><br>
+
+        <input type="number" name="salary"
+               placeholder="Employee Salary (₹)"
+               min="0" step="0.01" required>
+        <br><br>
+
+        <button type="submit">Add Employee</button>
+    </form>
+
+    <br>
+    <a href="/dashboard/">Back to Dashboard</a>
+
+</body>
+</html>
