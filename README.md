@@ -29,7 +29,7 @@ A Django-based Employee Management System.
 
    pip install -r requirements.txt
 
-3. Run migrations:
+3. Run migrations:git commit -m "Initial commit - Employee Management System"git commit -m "Initial commit - Employee Management System"
 
    python manage.py migrate
 
